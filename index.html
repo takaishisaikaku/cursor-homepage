@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社南日本引越センター | 安心・確実な引越しサービス</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <h1>株式会社南日本引越センター</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#top">ホーム</a></li>
+                <li><a href="#services">サービス</a></li>
+                <li><a href="#about">会社概要</a></li>
+                <li><a href="#contact">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- トップセクション -->
+    <section id="top" class="hero">
+        <!-- トレーラー背景画像 -->
+        <div class="trailer-background">
+            <img src="img/trailer.jpg" 
+                 alt="トレーラー" 
+                 class="trailer-image"
+                 id="trailerImage">
+        </div>
+        <!-- 落書きキャンバス -->
+        <div class="drawing-container" id="drawingContainer">
+            <div class="drawing-controls">
+                <div class="drawing-pen-control">
+                    <button class="drawing-toggle" id="drawingToggle">
+                        <span class="pen-icon">✏️</span>
+                        <span class="pen-text">ペン OFF</span>
+                    </button>
+                    <div class="pen-status" id="penStatus">OFF</div>
+                </div>
+                <div class="drawing-color-section">
+                    <label class="drawing-label">色選択:</label>
+                    <div class="drawing-color-options">
+                        <input type="color" id="drawingColor" value="#FFEB3B" class="color-picker-input">
+                        <div class="color-presets">
+                            <button class="color-preset" data-color="#FFEB3B" style="background: #FFEB3B;" title="黄色"></button>
+                            <button class="color-preset" data-color="#4FC3F7" style="background: #4FC3F7;" title="水色"></button>
+                            <button class="color-preset" data-color="#FF6B6B" style="background: #FF6B6B;" title="赤"></button>
+                            <button class="color-preset" data-color="#4ECDC4" style="background: #4ECDC4;" title="青緑"></button>
+                            <button class="color-preset" data-color="#95E1D3" style="background: #95E1D3;" title="薄緑"></button>
+                            <button class="color-preset" data-color="#000000" style="background: #000000;" title="黒"></button>
+                            <button class="color-preset" data-color="#FFFFFF" style="background: #FFFFFF; border: 2px solid #ccc;" title="白"></button>
+                            <button class="color-preset" data-color="#FFC107" style="background: #FFC107;" title="オレンジ"></button>
+                        </div>
+                        <div class="current-color-display" id="currentColorDisplay" style="background: #FFEB3B;"></div>
+                    </div>
+                </div>
+                <div class="drawing-size-picker">
+                    <label class="drawing-label">太さ:</label>
+                    <input type="range" id="drawingSize" min="1" max="20" value="5">
+                    <span id="drawingSizeValue">5px</span>
+                </div>
+                <button class="drawing-clear" id="drawingClear">🗑️ 消去</button>
+            </div>
+            <canvas id="drawingCanvas"></canvas>
+        </div>
+        <!-- 天気情報表示 -->
+        <div class="weather-widget" id="weatherWidget">
+            <div class="weather-header">
+                <h3>鹿児島市の天気</h3>
+            </div>
+            <div class="weather-content">
+                <div class="weather-icon-container">
+                    <img id="weatherIcon" src="" alt="天気アイコン" class="weather-icon">
+                </div>
+                <div class="weather-info">
+                    <div class="weather-temp">
+                        <span class="temp-icon">🌡️</span>
+                        <span id="temperature" class="temp-value">--</span>
+                        <span class="temp-unit">℃</span>
+                    </div>
+                    <div class="weather-humidity">
+                        <span class="humidity-icon">💧</span>
+                        <span id="humidity" class="humidity-value">--</span>
+                        <span class="humidity-unit">%</span>
+                    </div>
+                    <div class="weather-description" id="weatherDescription">--</div>
+                </div>
+            </div>
+            <div class="weather-loading" id="weatherLoading">読み込み中...</div>
+        </div>
+
+        <!-- おみくじ -->
+        <div class="omikuji-widget" id="omikujiWidget">
+            <div class="omikuji-header">
+                <h3>🎋 今日の運勢</h3>
+            </div>
+            <div class="omikuji-content">
+                <div class="omikuji-result" id="omikujiResult">
+                    <div class="omikuji-result-inner" id="omikujiResultInner">
+                        <div class="omikuji-placeholder">おみくじを引いてください</div>
+                    </div>
+                </div>
+                <button class="omikuji-button" id="omikujiButton">
+                    <span class="omikuji-button-text">おみくじを引く</span>
+                    <span class="omikuji-button-icon">🎯</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 落書き機能アイコンボタン -->
+        <div class="drawing-icon-button" id="drawingIconButton" title="落書き機能を開く">
+            <div class="drawing-icon-wrapper">
+                <span class="drawing-icon">✏️</span>
+                <span class="drawing-icon-text">落書き</span>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge fade-in">🚚 信頼の運送サービス</div>
+            <h2 class="hero-title fade-in">安心・確実な引越しをお約束</h2>
+            <p class="hero-subtitle fade-in-delay">南日本引越センターが、あなたの大切な引越しをサポートします</p>
+            <div class="hero-features fade-in-delay">
+                <div class="hero-feature-item">
+                    <span class="feature-check">✓</span>
+                    <span>24時間365日対応</span>
+                </div>
+                <div class="hero-feature-item">
+                    <span class="feature-check">✓</span>
+                    <span>全国対応可能</span>
+                </div>
+                <div class="hero-feature-item">
+                    <span class="feature-check">✓</span>
+                    <span>保険付き安心サービス</span>
+                </div>
+            </div>
+            <button class="cta-button pulse">無料お見積もりはこちら</button>
+        </div>
+        <div class="truck-container">
+            <div class="truck-3d" id="truck3d">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop" 
+                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1601581875030-450994ce956c?w=800&auto=format&fit=crop';" 
+                     alt="トラック" class="truck-image">
+            </div>
+        </div>
+        <div class="road"></div>
+    </section>
+
+    <!-- サービスセクション -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title slide-in">サービス内容</h2>
+            <p class="section-subtitle">お客様の様々なニーズにお応えする、充実のサービスラインナップ</p>
+            <div class="services-grid">
+                <div class="service-card bounce-in">
+                    <div class="service-icon">🚚</div>
+                    <h3>一般引越し</h3>
+                    <p>個人のお客様から法人のお客様まで、幅広い引越しサービスを提供しています。大型トラックから小型トラックまで、お客様の荷物量に合わせて最適な車両をご用意します。</p>
+                    <div class="service-tag">全国対応</div>
+                </div>
+                <div class="service-card bounce-in-delay-1">
+                    <div class="service-icon">📦</div>
+                    <h3>単身引越し</h3>
+                    <p>一人暮らしの方に最適な、お手頃価格の単身引越しプランをご用意しています。効率的な作業で、お客様の負担を最小限に抑えます。</p>
+                    <div class="service-tag">お得プラン</div>
+                </div>
+                <div class="service-card bounce-in-delay-2">
+                    <div class="service-icon">🏢</div>
+                    <h3>オフィス移転</h3>
+                    <p>企業のオフィス移転も承ります。業務への影響を最小限に抑えた移転プランをご提案します。機密書類の取り扱いも万全です。</p>
+                    <div class="service-tag">法人対応</div>
+                </div>
+                <div class="service-card bounce-in-delay-3">
+                    <div class="service-icon">⚡</div>
+                    <h3>即日対応</h3>
+                    <p>急な引越しにも対応可能です。お気軽にご相談ください。24時間365日、お客様のご要望にお応えします。</p>
+                    <div class="service-tag">24時間対応</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特徴セクション -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title slide-in">私たちの強み</h2>
+            <p class="section-subtitle">運送のプロフェッショナルとして、お客様に最高のサービスを提供します</p>
+            <div class="features-list">
+                <div class="feature-item float-animation">
+                    <div class="feature-number">01</div>
+                    <div class="feature-content">
+                        <h3>豊富な経験と実績</h3>
+                        <p>長年の経験と実績で、お客様の大切な荷物を安全にお届けします。15年以上の運送実績で培ったノウハウを活かし、確実なサービスを提供いたします。</p>
+                    </div>
+                </div>
+                <div class="feature-item float-animation-delay-1">
+                    <div class="feature-number">02</div>
+                    <div class="feature-content">
+                        <h3>丁寧で迅速な作業</h3>
+                        <p>一つひとつの荷物を丁寧に扱い、お客様に安心していただけるサービスを提供します。熟練のスタッフが迅速かつ丁寧に作業を行います。</p>
+                    </div>
+                </div>
+                <div class="feature-item float-animation-delay-2">
+                    <div class="feature-number">03</div>
+                    <div class="feature-content">
+                        <h3>透明で明確な料金</h3>
+                        <p>見積もり時点で料金を明確に提示し、追加料金は一切いたしません。お客様に安心してご利用いただける料金体系です。</p>
+                    </div>
+                </div>
+                <div class="feature-item float-animation-delay-2">
+                    <div class="feature-number">04</div>
+                    <div class="feature-content">
+                        <h3>充実の保険制度</h3>
+                        <p>万が一の事故にも備えた充実の保険制度で、お客様の大切な荷物をしっかりと保護します。安心してお任せください。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- サービスエリアセクション -->
+    <section class="service-area">
+        <div class="container">
+            <h2 class="section-title slide-in">サービスエリア</h2>
+            <p class="section-subtitle">南日本地域を中心に、全国どこへでもお届けします</p>
+            <div class="area-grid">
+                <div class="area-card">
+                    <div class="area-icon">📍</div>
+                    <h3>鹿児島県全域</h3>
+                    <p>鹿児島市を中心に、県内全域に対応しています</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">🚛</div>
+                    <h3>九州エリア</h3>
+                    <p>福岡、熊本、大分など、九州各県への配送も可能です</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">🗾</div>
+                    <h3>全国対応</h3>
+                    <p>本州、四国、北海道まで、全国どこへでもお届けします</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 会社概要セクション -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title slide-in">会社概要</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>株式会社南日本引越センターについて</h3>
+                    <p>私たちは、南日本地域を中心に引越しサービスを提供している運送会社です。</p>
+                    <p>お客様の大切な荷物を安全に、確実にお届けすることを第一に考え、日々サービス向上に努めています。</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item count-up">
+                        <div class="stat-number" data-target="5000">0</div>
+                        <div class="stat-label">お客様実績</div>
+                    </div>
+                    <div class="stat-item count-up">
+                        <div class="stat-number" data-target="15">0</div>
+                        <div class="stat-label">営業年数</div>
+                    </div>
+                    <div class="stat-item count-up">
+                        <div class="stat-number" data-target="98">0</div>
+                        <div class="stat-label">満足度(%)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 会社所在地とGoogleマップ -->
+            <div class="company-location">
+                <h3 class="location-title">📍 会社所在地</h3>
+                <div class="location-content">
+                    <div class="location-info">
+                        <div class="location-address">
+                            <h4>住所</h4>
+                            <p>〒890-0062<br>鹿児島県鹿児島市宮之浦町1992-4</p>
+                        </div>
+                        <div class="location-details">
+                            <div class="location-detail-item">
+                                <strong>アクセス</strong>
+                                <p>鹿児島市内から車で約15分</p>
+                            </div>
+                            <div class="location-detail-item">
+                                <strong>駐車場</strong>
+                                <p>お客様用駐車場完備</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="google-map-container">
+                        <iframe 
+                            src="https://www.google.com/maps?q=鹿児島県鹿児島市宮之浦町1992-4&output=embed"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; border-radius: 15px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="google-map">
+                        </iframe>
+                        <div class="map-link">
+                            <a href="https://www.google.com/maps/search/?api=1&query=鹿児島県鹿児島市宮之浦町1992-4" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="map-link-button">
+                                📍 Googleマップで開く
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- お問い合わせセクション -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title slide-in">お問い合わせ</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>お気軽にお問い合わせください</h3>
+                    <p>引越しのご相談、お見積もりは無料です。まずはお気軽にご連絡ください。</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <strong>電話番号</strong>
+                            <p>0120-XXX-XXX</p>
+                        </div>
+                        <div class="contact-item">
+                            <strong>営業時間</strong>
+                            <p>平日 9:00 - 18:00</p>
+                        </div>
+                        <div class="contact-item">
+                            <strong>メール</strong>
+                            <p>info@minaminihikkoshi.co.jp</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">お名前</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">メールアドレス</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">電話番号</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">お問い合わせ内容</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">送信する</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 株式会社南日本引越センター. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
